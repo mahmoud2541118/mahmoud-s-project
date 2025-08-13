@@ -1,0 +1,1043 @@
+/* Firebase Auth UI Styles */
+
+/* Floating Auth Container */
+/* Google Sign-In Button */
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #ffffff;
+    color: #1a73e8;
+    border: 1px solid #dadce0;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-width: 120px;
+    height: 36px;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.google-btn:hover {
+    background: #f8f9fa;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.google-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.google-btn.signout {
+    background: #f8f9fa;
+    color: #d93025;
+    border-color: #ea4335;
+}
+
+.google-btn.signout:hover {
+    background: #fce8e6;
+    border-color: #d93025;
+}
+
+/* Auth Subtitle */
+.auth-subtitle {
+    font-size: 11px;
+    color: #5f6368;
+    margin-top: 2px;
+    text-align: center;
+    transition: opacity 0.3s ease;
+    line-height: 1.2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .google-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    
+    .google-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-auth {
+        top: 5px;
+        left: 5px;
+        padding: 6px;
+    }
+    
+    .google-btn {
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+    
+    .google-btn svg {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* Settings Sidebar Styles */
+.settings-sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 350px;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    overflow-y: auto;
+    border-left: 1px solid #e1e5e9;
+}
+
+.settings-sidebar.open {
+    right: 0;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e1e5e9;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.settings-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.settings-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: white;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.settings-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.settings-content {
+    padding: 20px;
+}
+
+.settings-section {
+    margin-bottom: 25px;
+}
+
+.settings-section h4 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 5px;
+}
+
+.theme-options {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.9em;
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.theme-btn.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.theme-btn span:first-child {
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.sidebar-signout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-signout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(234, 67, 53, 0.3);
+}
+
+.sidebar-signout-btn .google-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.credits-section {
+    border-top: 1px solid #e1e5e9;
+    padding-top: 20px;
+}
+
+.developer-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-item a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.9em;
+}
+
+.contact-item a:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.gmail-text {
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.settings-toggle-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10030; /* above sidebar (10020) and overlay (10010) */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, right 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    /* remove transform override to avoid conflicting with main transform in sidebar-styles.css */
+}
+
+/* prepare pseudo for smooth back icon fade */
+.settings-toggle-btn::after {
+    content: '';
+    opacity: 0;
+    transition: opacity .22s ease, transform .22s ease;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Slide out to the right when not on main screen */
+.settings-toggle-btn.settings-toggle-btn--offscreen {
+    --hb-tx: 140%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Enforce offscreen when any subview is active */
+body.in-subview .settings-toggle-btn {
+    --hb-tx: 140% !important; /* slide out to the right */
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+body.in-subview .settings-toggle-btn:hover {
+    box-shadow: none !important;
+}
+
+/* Always hide hamburger while in any app full-screen (notes, editor, calendar, progress) */
+body.in-fullscreen .settings-toggle-btn {
+    --hb-tx: 140% !important; /* slide out to the right */
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* ================= Sidebar Glass Effect & Overlay Override ================= */
+/* Make only the sidebar area blurred (glassmorphism) and prevent global dimming */
+#settingsSidebar.settings-sidebar {
+    /* Dark glass: reduce brightness inside the sidebar only */
+    background: rgba(15, 15, 20, 0.6);
+    -webkit-backdrop-filter: blur(16px) saturate(1);
+    backdrop-filter: blur(16px) saturate(1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    color: #fff;
+}
+
+/* Dark/Night theme variants if present */
+body.night-mode #settingsSidebar.settings-sidebar,
+body[data-theme="night"] #settingsSidebar.settings-sidebar {
+    background: rgba(10, 10, 12, 0.65);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Improve readability of text/links inside the dark glass */
+#settingsSidebar.settings-sidebar h3,
+#settingsSidebar.settings-sidebar .settings-section,
+#settingsSidebar.settings-sidebar .credits,
+#settingsSidebar.settings-sidebar .credit-link {
+    color: #f5f7fa;
+}
+
+/* Credits section layout and spacing */
+#settingsSidebar .credits {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* center inner content including author */
+}
+
+#settingsSidebar .credits-author {
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 6px; /* small gap before first link */
+}
+
+/* Push Gmail, Instagram, LinkedIn down by 20px */
+#settingsSidebar .credits .credit-link {
+    margin-top: 20px;
+}
+
+/* Stop the overlay from dimming the whole screen; keep it for click capture */
+#settingsOverlay,
+#settingsOverlay.active {
+    background: transparent !important;
+    opacity: 1 !important; /* ensure it can capture clicks */
+    pointer-events: none !important; /* do not intercept pointer events */
+}
+
+/* Ensure overlay covers viewport but stays below the sidebar */
+#settingsOverlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10010 !important; /* below #settingsSidebar (10020) */
+}
+
+/* ================= Sidebar Internal Navigation (Main/Panel) ================= */
+/* Sidebar itself stays fixed off-canvas; also acts as containing block for absolute panels */
+#settingsSidebar.settings-sidebar {
+    position: fixed; /* keep off-canvas behavior working */
+    overflow: hidden; /* hide sliding panels overflow */
+}
+
+/* Hide the old in-panel back button; the hamburger becomes the back now */
+#settingsSidebar .sidebar-subview-back { display: none !important; }
+
+/* Main menu buttons */
+#settingsSidebar .sidebar-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+    margin-top: 20px; /* push options further down */
+}
+
+/* When any sub-panel is active, hide the main menu entirely */
+#settingsSidebar.has-active-panel .sidebar-main {
+    display: none !important;
+}
+
+#settingsSidebar .sidebar-link {
+    width: 100%;
+    text-align: right; /* RTL */
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff; /* force white text */
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+    pointer-events: auto;
+}
+
+body.night-mode #settingsSidebar .sidebar-link,
+body[data-theme="night"] #settingsSidebar .sidebar-link {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.14);
+    color: #fff; /* white text in night mode as well */
+}
+
+#settingsSidebar .sidebar-link:hover { transform: translateY(-1px); }
+/* Extra visible hover feedback */
+#settingsSidebar .sidebar-link:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ================= Toggle button visual states ================= */
+/* Smooth transitions for hamburger/X/back */
+.settings-toggle-btn .hamburger-lines { transition: opacity .22s ease, transform .22s ease; }
+
+/* Back state: morph the three lines into a chevron "<" using transforms. */
+/* These rules override the X shape when both .active and .state-back are present. */
+/* Back morph keeps same size/position as X */
+.settings-toggle-btn.state-back .hamburger-lines { align-items: center; }
+.settings-toggle-btn.state-back .hamburger-lines span { transform-origin: 20% center !important; }
+.settings-toggle-btn.state-back .hamburger-lines span:nth-child(1) { transition-delay: 0s, 0s, 0s; }
+.settings-toggle-btn.state-back .hamburger-lines span:nth-child(3) { transition-delay: 0.02s, 0s, 0s; }
+.settings-toggle-btn.active.state-back .hamburger-lines span:nth-child(1),
+.settings-toggle-btn.state-back .hamburger-lines span:nth-child(1) {
+    transform: translate(-4px, 4px) rotate(-38deg) !important;
+}
+.settings-toggle-btn.active.state-back .hamburger-lines span:nth-child(2),
+.settings-toggle-btn.state-back .hamburger-lines span:nth-child(2) {
+    opacity: 0 !important;
+    transform: scaleX(0.1) !important;
+}
+.settings-toggle-btn.active.state-back .hamburger-lines span:nth-child(3),
+.settings-toggle-btn.state-back .hamburger-lines span:nth-child(3) {
+    transform: translate(-4px, -4px) rotate(38deg) !important;
+}
+
+/* Full-size sub-panels */
+#settingsSidebar .sidebar-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 20px; /* push sub-panels further down to match main list offset */
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .28s ease, opacity .28s ease;
+}
+
+#settingsSidebar .sidebar-panel.is-active {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Push inner content of specific panels (Settings, Credits, About) down by 30px */
+#settingsSidebar #sidebar-panel-settings,
+#settingsSidebar #sidebar-panel-credits,
+#settingsSidebar #sidebar-panel-about {
+    padding-top: 46px; /* base 16px + 30px requested offset */
+}
+
+/* Panel header with back button */
+#settingsSidebar .sidebar-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* center title */
+    gap: 8px;
+    margin-top: 4px; /* nudge header down a bit inside panel */
+}
+
+#settingsSidebar .sidebar-subview-back {
+    margin-left: 8px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: inherit;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+/* Titles inside panels */
+#settingsSidebar .sidebar-panel-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-align: center;
+    width: 100%;
+}
+
+/* Ensure body text/link colors readable on dark glass */
+#settingsSidebar .sidebar-panel-body { color: inherit; margin-top: 6px; }
+
+/* Make inner panel buttons look like sidebar links */
+#settingsSidebar .sidebar-panel .theme-toggle {
+    display: flex;
+    flex-direction: column; /* stack like sidebar buttons */
+    gap: 10px;
+}
+#settingsSidebar .sidebar-panel .theme-btn,
+#settingsSidebar .sidebar-panel .sidebar-signout-btn {
+    display: block;
+    width: 100%;
+    text-align: right; /* RTL */
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+body.night-mode #settingsSidebar .sidebar-panel .theme-btn,
+body[data-theme="night"] #settingsSidebar .sidebar-panel .theme-btn,
+body.night-mode #settingsSidebar .sidebar-panel .sidebar-signout-btn,
+body[data-theme="night"] #settingsSidebar .sidebar-panel .sidebar-signout-btn {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.14);
+    color: #fff;
+}
+
+#settingsSidebar .sidebar-panel .theme-btn:hover,
+#settingsSidebar .sidebar-panel .sidebar-signout-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Make Credits options look like sidebar buttons (keep original colors) */
+#settingsSidebar .credit-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+#settingsSidebar .credit-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Night mode variant to match sidebar-link visuals */
+body.night-mode #settingsSidebar .credit-link,
+body[data-theme="night"] #settingsSidebar .credit-link {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.14);
+}
+
+/* Keep icons aligned and sized consistently */
+#settingsSidebar .credit-link .icon {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+}
+
+/* Gmail wordmark colored letters inside Credits */
+#settingsSidebar .gmail-text {
+    display: inline-flex;
+    gap: 0;
+    letter-spacing: 0;
+    font-weight: 800;
+    direction: ltr;            /* force left-to-right order */
+    unicode-bidi: bidi-override; /* ensure character order not reversed in RTL */
+}
+#settingsSidebar .gmail-text .g { color: #4285f4; }
+#settingsSidebar .gmail-text .m { color: #c5221f; }
+#settingsSidebar .gmail-text .a { color: #ea4335; }
+#settingsSidebar .gmail-text .i { color: #fbbc04; }
+#settingsSidebar .gmail-text .l { color: #34a753; }
+
+.settings-toggle-btn,
+.settings-toggle-btn.settings-toggle-btn--offscreen {
+    will-change: transform, opacity;
+}
+
+/* ===== Strong fallback to guarantee sidebar visibility ===== */
+/* Ensure the element with id settingsSidebar behaves as a fixed off-canvas panel */
+#settingsSidebar {
+    position: fixed;
+    top: 0;
+    right: -320px; /* offscreen by default */
+    width: 320px;
+    max-width: 86vw;
+    height: 100vh;
+    z-index: 10020 !important; /* above overlay */
+    transition: right .3s ease;
+    pointer-events: auto;
+}
+
+#settingsSidebar.open {
+    right: 0 !important; /* force it visible even if other rules conflict */
+}
+
+.settings-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.hamburger-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 16px;
+    height: 12px;
+}
+
+.hamburger-lines span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+    border-radius: 2px;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+    will-change: transform, opacity, width;
+}
+
+/* Animate hamburger into X when active */
+.settings-toggle-btn.active .hamburger-lines span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+}
+.settings-toggle-btn.active .hamburger-lines span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.settings-toggle-btn.active .hamburger-lines span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Settings Sidebar Styles */
+.settings-sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 320px;
+    height: 100vh;
+    background: white;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 10002;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    direction: rtl;
+}
+
+.settings-sidebar.open {
+    right: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e1e5e9;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.sidebar-header .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.sidebar-header .close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-content {
+    padding: 20px;
+}
+
+.settings-section {
+    margin-bottom: 30px;
+}
+
+.settings-section h3 {
+    margin: 0 0 15px 0;
+    color: #323130;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.theme-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.theme-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #e1e5e9;
+    background: white;
+    color: #323130;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.theme-btn:hover {
+    border-color: #667eea;
+}
+
+.theme-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.sidebar-signout-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #d13438 0%, #a4262c 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-signout-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(209, 52, 56, 0.3);
+}
+
+.credits {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.credit-link {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    text-decoration: none;
+    color: #323130;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.credit-link:hover {
+    background-color: #f3f2f1;
+    transform: translateX(-2px);
+}
+
+.gmail-link {
+    font-weight: 600;
+}
+
+.gmail-g { color: #4285F4; }
+.gmail-m { color: #EA4335; }
+.gmail-a { color: #FBBC05; }
+.gmail-i { color: #4285F4; }
+.gmail-l { color: #34A853; }
+
+/* Fix CSS compatibility for image-rendering */
+img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+.instagram-link {
+    font-weight: 600;
+}
+
+/* Apply gradient only to the Instagram word */
+.instagram-link .instagram-text {
+    background: linear-gradient(90deg, #d601b7 0%, #fe5509 50%, #4c51c3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.linkedin-link {
+    color: #0a66c2;
+    font-weight: 600;
+}
+
+.linkedin-link::before {
+    content: "in";
+    display: inline-block;
+    background: #0077B5;
+    color: white;
+    border-radius: 2px;
+    padding: 2px 4px;
+    margin-right: 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.settings-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Dark mode styles */
+body.dark-mode .settings-sidebar {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode .sidebar-header {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1e1e1e 100%);
+}
+
+body.dark-mode .settings-section h3 {
+    color: #ffffff;
+}
+
+body.dark-mode .theme-btn {
+    background: #2d2d2d;
+    color: #ffffff;
+    border-color: #404040;
+}
+
+body.dark-mode .theme-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.dark-mode .credit-link {
+    color: #ffffff;
+}
+
+body.dark-mode .credit-link:hover {
+    background-color: #2d2d2d;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .settings-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .settings-toggle-btn {
+        top: 10px;
+        right: 10px;
+        width: 35px;
+        height: 35px;
+    }
+    
+    .hamburger-lines {
+        width: 14px;
+        height: 10px;
+        gap: 2px;
+    }
+}
+
+.settings-toggle-btn:hover .hamburger-lines span:nth-child(1) {
+    transform: translateY(2px);
+}
+
+.settings-toggle-btn:hover .hamburger-lines span:nth-child(3) {
+    transform: translateY(-2px);
+}
+
+/* When active (X state), keep X on hover */
+.settings-toggle-btn.active:hover .hamburger-lines span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+}
+.settings-toggle-btn.active:hover .hamburger-lines span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.settings-toggle-btn.active:hover .hamburger-lines span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+}
+
+.settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10000;
+}
+
+.settings-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #e0e0e0;
+}
+
+body.dark-mode .main-container,
+body.dark-mode .content,
+body.dark-mode .left-panel,
+body.dark-mode .right-panel {
+    background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+    color: #e0e0e0;
+}
+
+body.dark-mode .section {
+    background: linear-gradient(135deg, #3a3a3a 0%, #4a4a4a 100%);
+    border-color: #555;
+}
+
+body.dark-mode .section-header {
+    background: linear-gradient(135deg, #4a4a4a 0%, #5a5a5a 100%);
+    color: #e0e0e0;
+}
+
+body.dark-mode .task-item,
+body.dark-mode .note-item {
+    background: linear-gradient(135deg, #4a4a4a 0%, #555 100%);
+    border-color: #666;
+    color: #e0e0e0;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #3a3a3a;
+    color: #e0e0e0;
+    border-color: #555;
+}
+
+body.dark-mode .settings-sidebar {
+    background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+    border-left-color: #555;
+}
+
+body.dark-mode .settings-section h4 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .theme-btn {
+    background: #3a3a3a;
+    border-color: #555;
+    color: #e0e0e0;
+}
+
+body.dark-mode .theme-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.dark-mode .settings-toggle-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .settings-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .theme-options {
+        flex-direction: column;
+    }
+    
+    .settings-toggle-btn {
+        top: 10px;
+        right: 10px;
+        width: 45px;
+        height: 45px;
+    }
+}

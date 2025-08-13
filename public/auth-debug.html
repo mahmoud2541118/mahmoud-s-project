@@ -1,0 +1,55 @@
+<!-- auth-debug.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firebase Google Auth Test</title>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body style="text-align: center; padding: 40px;">
+  <h1>اختبار تسجيل الدخول بحساب Google</h1>
+  <button id="login">تسجيل الدخول باستخدام Google</button>
+  <button id="logout" style="display:none">تسجيل الخروج</button>
+  <p id="user"></p>
+
+  <script>
+    // إعداد Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyCR-euw7BEdw9pEFtTRf4G2m8tLrk8pfF0",
+      authDomain: "todoit-a193d.firebaseapp.com",
+      projectId: "todoit-a193d",
+      storageBucket: "todoit-a193d.appspot.com",
+      messagingSenderId: "66110434883",
+      appId: "1:66110434883:web:9e86c97a04c7703b18eef6"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // تسجيل الدخول
+    document.getElementById("login").onclick = () => {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider)
+        .then(result => {
+          document.getElementById("user").textContent = `مرحبًا ${result.user.displayName}`;
+          document.getElementById("login").style.display = 'none';
+          document.getElementById("logout").style.display = 'inline-block';
+        })
+        .catch(error => {
+          alert("فشل تسجيل الدخول: " + error.message);
+        });
+    };
+
+    // تسجيل الخروج
+    document.getElementById("logout").onclick = () => {
+      auth.signOut().then(() => {
+        document.getElementById("user").textContent = '';
+        document.getElementById("login").style.display = 'inline-block';
+        document.getElementById("logout").style.display = 'none';
+      });
+    };
+  </script>
+</body>
+</html>
